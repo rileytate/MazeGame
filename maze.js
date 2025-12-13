@@ -2,73 +2,12 @@ const URL = "./tmModel/";
 
 let model, webcam, labelContainer, maxPredictions;
 
-// Load the image model and setup the webcam
-// async function init() {
-
-//     const feedbackElement = document.getElementById("feedback");
-//     if (feedbackElement) {
-//         feedbackElement.innerHTML = "we are in init()!!!";
-//     }
-
-//     const modelURL = URL + "model.json";
-//     const metadataURL = URL + "metadata.json";
-
-//     // load the model and metadata
-//     // Refer to tmImage.loadFromFiles() in the API to support files from a file picker
-//     // or files from your local hard drive
-//     // Note: the pose library adds "tmImage" object to your window (window.tmImage)
-//     model = await tmImage.load(modelURL, metadataURL);
-//     maxPredictions = model.getTotalClasses();
-
-//     // Convenience function to setup a webcam
-//     const flip = true; // whether to flip the webcam
-//     webcam = new tmImage.Webcam(400, 400, flip); // width, height, flip
-//     await webcam.setup(); // request access to the webcam
-//     await webcam.play();
-//     window.requestAnimationFrame(loop);
-
-//     // append elements to the DOM
-//     document.getElementById("webcam-container").appendChild(webcam.canvas);
-//     labelContainer = document.getElementById("label-container");
-//     for (let i = 0; i < maxPredictions; i++) { // and class labels
-//         labelContainer.appendChild(document.createElement("div"));
-//     }
-
-//     // Change the button that is displayed
-//     const buttonElement = document.getElementById("button-container");
-//     if (buttonElement) {
-//         buttonElement.innerHTML = "we are in init()!!!";
-//     }
-// }
-
-// async function loop() {
-//     webcam.update(); // update the webcam frame
-//     await predict();
-//     window.requestAnimationFrame(loop);
-// }
-
-// // run the webcam image through the image model
-// async function predict() {
-//     // predict can take in an image, video or canvas html element
-//     const prediction = await model.predict(webcam.canvas);
-//     for (let i = 0; i < maxPredictions; i++) {
-//         const classPrediction =
-//             prediction[i].className + ": " + prediction[i].probability.toFixed(2);
-//         labelContainer.childNodes[i].innerHTML = classPrediction;
-//     }
-// }
-
-
-
-
-
-// Replace this URL with your Teachable Machine model URL
-//const MODEL_URL = "https://teachablemachine.withgoogle.com/models/YOUR_MODEL_ID/";
-
 //let model, webcam, maxPredictions;
 let currentGesture = "Neutral";
 let isRunning = false;
 let gameWon = false;
+
+let usingKeys = false;
 
 // Maze configuration
 const canvas = document.getElementById('maze-container');
@@ -122,6 +61,7 @@ async function init() {
     isRunning = true;
     document.getElementById("status").textContent = "Game Running - Use hand gestures to move!";
     document.getElementById("start-button").style.display = "none";
+    document.getElementById("keys-button").style.display = "none";
     
     // Start the prediction loop
     window.requestAnimationFrame(loop);
@@ -250,9 +190,9 @@ function drawMaze() {
 
 // End the game
 function endGame() {
-
-    // Turn off the webcam
-    webcam.stop()
+    if(!usingKeys) {
+        webcam.stop()
+    }
 
     // Select the target element
     const container = document.getElementById("webcam-container");
@@ -268,9 +208,54 @@ function endGame() {
     // Add alt text for accessibility
     gifImage.alt = "Yayy you won!!!";
 
+    gifImage.width = 400;
+
     // Append the image to the target element
     container.appendChild(gifImage);
 
     // Update Status
     document.getElementById("status").textContent = "🎉 You Won! Refresh to play again.";
+}
+
+
+document.addEventListener("keydown", (event) => {
+    // Access the 'key' property to get the character/name of the key pressed
+    const key = event.key;
+    
+    // Make we are using the keys
+    if(isRunning && usingKeys) {
+        // Example of handling a specific key, like the "Enter" key
+        if (key === "w") {
+            document.getElementById("status").textContent = `Current Direction: Up`;
+            movePlayer("PointUp");
+        } else if(key === "a") {
+            document.getElementById("status").textContent = `Current Direction: Left`;
+            movePlayer("PointLeft");
+        } else if(key === "s") {
+            document.getElementById("status").textContent = `Current Direction: Down`;
+            movePlayer("PointDown");
+        } else if(key === "d") {
+            document.getElementById("status").textContent = `Current Direction: Right`;
+            movePlayer("PointRight");
+        }
+
+        if(gameWon) {
+            endGame();
+        }
+    }
+   
+})
+
+// We will switch mode from the video to the keys
+function  keysMode() {
+    isRunning = true;
+    usingKeys = true;
+
+    document.getElementById("keys-button").style.display = "none";
+    document.getElementById("start-button").style.display = "none";
+
+    // Draw initial maze
+    drawMaze();
+
+
 }

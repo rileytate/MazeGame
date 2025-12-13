@@ -16,11 +16,14 @@
 <body>
     <h1>Maze Game</h1>
     <p>
-        Hi! Welcome to the Maze Game! In this game, you will use
-        hand movements to navigate through a maze. 
+        Hi! Welcome to the Maze Game! In this game, you need to traverse
+        through a maze. You can choose to traverse using hand movements, 
+        or by using the WASD keys. If you want to reset the puzzle, you 
+        need to reload the page. 
     </p>
     <div id="button-container">
-        <button id="start-button" onclick="init()">Start Game</button>
+        <button id="start-button" onclick="init()">Start Game With Video</button>
+        <button id="keys-button" onclick="keysMode()">Start Game With WASD</button>
     </div>
     
     <div id="status">Press Start to Begin</div>
