@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Game</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- TensorFlow.js and Teachable Machine libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js" defer></script>
+
+    <!-- Your custom JavaScript file -->
+    <script src="maze.js" defer></script>
+</head>
+<body>
+    <h1>Maze Game</h1>
+    <p>
+        Hi! Welcome to the Maze Game! In this game, you will use
+        hand movements to navigate through a maze. 
+    </p>
+    <div id="button-container">
+        <button id="start-button" onclick="init()">Start Game</button>
+    </div>
+    
+    <div id="status">Press Start to Begin</div>
+    
+    <div id="container">
+        <div id="instructions-container">
+            <h2>Instructions</h2>
+            <p>For best results, use only your right hand. Keep your hand 
+                in a fist, and have your thumb sticking out</p>
+            <ul>
+                <li><b>Neutral - </b>If you don't want your dot to move, 
+                    keep your hands out of the camera's sight</li>
+                <li><b>PointUp - </b>If you want your dot to move up, make
+                     a thumbs up with your palm facing towards yourself</li>
+                <li><b>PointRight - </b>If you want your dot to move to the
+                    right, point your thumb to the right with your palm 
+                    facing towards yourself</li>
+                <li><b>PointDown - </b>If you want your dot to move downwards,
+                    point your thumb to the ground with your palm facing towards
+                    the screen</li>
+                <li><b>PointLeft - </b>If you want your dot to move to the left,
+                    point your thumb to the left with your palm facing towards
+                    the screen</li>
+            </ul>
+        </div>
+        <div id="webcam-container"></div>
+        <canvas id="maze-container" width="400" height="400"></canvas>
+        <div id="label-container"></div>
+    </div>
+    <p id="feedback"></p>
+    
+</body>
+</html>
